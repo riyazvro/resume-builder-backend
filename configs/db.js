@@ -4,7 +4,7 @@ const connectDb=async () => {
         mongoose.connection.on('connected',()=>{
             console.log('Connected to MongoDB')
         })
-        let mongoUri='mongodb://localhost'|| process.env.MONGODB_URI
+        let mongoUri= process.env.MONGODB_URI
         let project='resume-builder'
         if (!mongoUri) {
             throw new Error("MONGODB_URI is not defined in environment variables");
